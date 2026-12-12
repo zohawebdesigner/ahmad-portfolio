@@ -12,6 +12,11 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const SKIP_KEY = 'tm-skip-preloader';
+const store = {
+  get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
+  del: (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* storage unavailable */ } },
+};
 const built = {};
 
 boot();
@@ -52,11 +57,11 @@ async function boot() {
   if (S.reduced) applyRestStates();
   ScrollTrigger.refresh();
 
-  const skip = S.reduced || sessionStorage.getItem(SKIP_KEY);
+  const skip = S.reduced || store.get(SKIP_KEY);
   if (skip) {
-    sessionStorage.removeItem(SKIP_KEY);
-    const y = +sessionStorage.getItem('tm-scroll') || 0;
-    sessionStorage.removeItem('tm-scroll');
+    store.del(SKIP_KEY);
+    const y = +store.get('tm-scroll') || 0;
+    store.del('tm-scroll');
     finish(true);
     if (y) requestAnimationFrame(() => (S.lenis ? S.lenis.scrollTo(y * maxScroll(), { immediate: true }) : window.scrollTo(0, y * maxScroll())));
   } else {
@@ -457,8 +462,8 @@ function initResize() {
       const big = Math.abs(nw - w) > 60 || (!S.touch && Math.abs(nh - h) > 120);
       if (!big) return;
       w = nw; h = nh;
-      sessionStorage.setItem(SKIP_KEY, '1');
-      sessionStorage.setItem('tm-scroll', String(window.scrollY / Math.max(1, maxScroll())));
+      store.set(SKIP_KEY, '1');
+      store.set('tm-scroll', String(window.scrollY / Math.max(1, maxScroll())));
       location.reload();
     }, 350);
   });
