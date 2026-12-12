@@ -134,9 +134,9 @@ html:not(.js) .preloader, .reduced .preloader { display: none; }
 /* ---------- 01 HERO ---------- */
 .stage:has(.hero-title) { perspective: 1100px; }
 .hero-title { position: absolute; left: 50%; top: 50%; margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1; text-align: center; transform-style: preserve-3d; white-space: nowrap; }
-.hero-row { display: block; white-space: nowrap; transform-style: preserve-3d; font-family: var(--f-display); font-weight: 400; line-height: 1.2; }
+.hero-row { display: block; white-space: nowrap; transform-style: preserve-3d; font-family: var(--f-display); font-weight: 400; line-height: 1.3; }
 .hero-row--brand { font-size: 27vw; letter-spacing: -.01em; }
-.hero-row--sub { font-size: 15.6vw; margin-top: .03em; }
+.hero-row--sub { font-size: 15.6vw; margin-top: .04em; }
 .hero-title .ch { display: inline-block; will-change: transform; backface-visibility: visible; }
 .hero-row--sub .ch-o { color: var(--orange); }
 .hero-meta { position: absolute; z-index: 2; }
@@ -198,7 +198,7 @@ html:not(.js) .preloader, .reduced .preloader { display: none; }
 .lab-echo { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: center; }
 .lab-layer { position: absolute; left: 0; top: 0; opacity: 0; color: var(--orange); }
 .lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
-.lab-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 12.5vw; line-height: 1.04; text-align: center; pointer-events: none; }
+.lab-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 12.5vw; line-height: 1.3; text-align: center; pointer-events: none; }
 .lab-final__line { white-space: nowrap; overflow: hidden; padding: 0 .05em; }
 .lab-final__line .lf { display: inline-block; }
 .lab-final .o-dot { color: var(--orange); }
@@ -297,11 +297,11 @@ html:not(.js) .preloader, .reduced .preloader { display: none; }
 .corridor-fallback span { font-size: 14vw; line-height: .8; opacity: calc(1 - var(--k, 0) * .18); }
 .no-webgl .corridor-fallback, .reduced .corridor-fallback { display: flex; }
 .corridor-hud { position: absolute; left: var(--pad); right: calc(var(--pad) * 3); bottom: calc(var(--pad) * 2.4); display: flex; justify-content: space-between; z-index: 3; }
-.corridor-statement { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--f-display); font-weight: 400; font-size: 12vw; line-height: 1.08; z-index: 4; pointer-events: none; }
+.corridor-statement { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--f-display); font-weight: 400; font-size: 12vw; line-height: 1.3; z-index: 4; pointer-events: none; }
 .corridor-statement .ch { display: inline-block; }
 
 /* ---------- 09 CONTACT ---------- */
-.ct-head { position: absolute; inset: 0; margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1.06; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.ct-head { position: absolute; inset: 0; margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1.3; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
 .ct-row { display: block; white-space: nowrap; font-size: 17vw; }
 .ct-row .ch { display: inline-block; will-change: transform; }
 .ct-happen { position: absolute; left: 0; right: 0; top: 52%; transform: translateY(-50%); text-align: center; font-family: var(--f-display); font-size: 26vw; line-height: 1.08; white-space: nowrap; pointer-events: none; }
