@@ -33,7 +33,7 @@ export function buildWork() {
 
   const master = sceneTL(sec, {
     onUpdate: () => {
-      const i = Math.min(3, Math.max(0, Math.floor((master.time() - 10) / STEP)));
+      const i = Math.min(2, Math.max(0, Math.floor((master.time() - 10) / STEP)));
       const s = String(i + 1).padStart(3, '0');
       if (corner.textContent !== s) corner.textContent = s;
     },
@@ -85,7 +85,6 @@ function buildProject(art, k, W, H) {
 
   const img = mk('image', { href: art.dataset.img, x: -W * 0.04, y: -H * 0.1, width: W * 1.08, height: H * 1.2, preserveAspectRatio: 'xMidYMid slice' }, svg);
   let tint = null;
-  if (k === 1) tint = mk('rect', { x: 0, y: 0, width: W, height: H, fill: '#ff4d00', style: 'mix-blend-mode:multiply' }, svg);
   const paperRect = mk('rect', { x: 0, y: 0, width: W, height: H, fill: paper, mask: `url(#${id})` }, svg);
   const inkG = mk('g', { fill: inkColor }, svg);
 
@@ -106,7 +105,6 @@ function buildProject(art, k, W, H) {
 
   // per-project treatment
   if (k === 0) img.style.filter = 'grayscale(1)';
-  if (k === 2) img.style.filter = 'grayscale(1) contrast(1.6)';
 
   const rnd = seeded(100 + k);
   const n = glyphs.length;
@@ -120,10 +118,9 @@ function buildProject(art, k, W, H) {
   const center = `${W / 2} ${bbox.y + bbox.h / 2}`;
 
   const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: S.reduced });
-  const END = k === 3 ? 220 : 200;
+  const END = k === 2 ? 220 : 200;
   if (k === 0) gsap.set(art, { visibility: 'visible' });
   else tl.set(art, { visibility: 'visible' }, 0);
-  if (k === 3) tl.fromTo(paperRect, { opacity: 0 }, { opacity: 1, duration: 14 }, 0);
 
   // a · number enters from outside, title scales up dramatically
   tl.fromTo(num, { x: W * 0.9, opacity: 1 }, { x: 0, duration: 30, ease: 'power3.out' }, 0);
@@ -144,7 +141,6 @@ function buildProject(art, k, W, H) {
     const c = mk('circle', { cx: W / 2, cy: bbox.y + bbox.h / 2, r: 0 }, revealG);
     shapes = [c];
     tl.to(c, { attr: { r: Math.hypot(W, H) * 0.62 }, duration: 44, ease: 'expo.inOut' }, 66);
-    tl.to(tint, { opacity: 0, duration: 30 }, 80);
   } else if (reveal === 'blinds') {
     const B = 9;
     const bh = H / B;
@@ -155,7 +151,7 @@ function buildProject(art, k, W, H) {
   } else if (reveal === 'zoom') {
     // fly through the stem of the final "I"
     // (a rect matching the I's ink keeps the window alive past the browser's max glyph size)
-    const gI = glyphs[glyphs.length - 1];
+    const gI = glyphs.find((g) => g.ch === 'I') || glyphs[glyphs.length - 1];
     const c2 = document.createElement('canvas').getContext('2d');
     c2.font = `${F}px Anton`;
     const mI = c2.measureText('I');
@@ -179,7 +175,7 @@ function buildProject(art, k, W, H) {
   } else if (reveal === 'blinds') {
     tl.to(shapes, { attr: { y: (b) => b * (H / 9) + H / 18, height: 0 }, duration: 20, ease: 'power3.inOut', stagger: { each: 1.6, from: 'end' } }, 156);
   }
-  if (k < 3) {
+  if (k < 2) {
     for (let i = 0; i < n; i++) {
       tl.to(both(i), { x: fly[i].x, y: fly[i].y, rotation: fly[i].r, svgOrigin: `${glyphs[i].cx} ${glyphs[i].cy}`, opacity: 0, duration: 24, ease: 'power3.in' }, 176 + i * 1.2);
     }

@@ -153,6 +153,8 @@ export function buildIntro() {
   return { tl, rest: 200 };
 }
 
+const LAB_WORD = 'DESIGN';
+
 /* =========================================================
    03 THE TYPE LABORATORY
    ========================================================= */
@@ -183,7 +185,7 @@ export function buildLab() {
   for (let k = 0; k < EN; k++) {
     const e = document.createElement('div');
     e.className = 'lab-echo';
-    e.textContent = 'TYPOGRAPHY';
+    e.textContent = LAB_WORD;
     e.style.fontSize = size + 'px';
     const j = (k < EN / 2 ? -(k + 1) : k - EN / 2 + 1);
     e.dataset.j = j;
@@ -197,7 +199,7 @@ export function buildLab() {
   for (let k = 1; k <= LN; k++) {
     const l = document.createElement('div');
     l.className = 'lab-layer';
-    l.textContent = 'TYPOGRAPHY';
+    l.textContent = LAB_WORD;
     l.style.fontSize = size + 'px';
     l.style.color = gsap.utils.interpolate('#ff4d00', '#1a1a1a', Math.pow(k / LN, 0.7));
     layersWrap.appendChild(l);
@@ -299,12 +301,12 @@ function makeFragments(canvas, stage, word, size) {
   o.font = `${size}px Anton`;
   o.textAlign = 'center';
   o.textBaseline = 'alphabetic';
-  const m = o.measureText('TYPOGRAPHY');
+  const m = o.measureText(LAB_WORD);
   const asc = m.actualBoundingBoxAscent;
   const desc = m.actualBoundingBoxDescent;
   const baseline = H / 2 + (asc - desc) / 2;
   o.fillStyle = '#000';
-  o.fillText('TYPOGRAPHY', W / 2, baseline);
+  o.fillText(LAB_WORD, W / 2, baseline);
   const step = Math.max(3, Math.round(size / (S.mobile ? 26 : 48)));
   const data = o.getImageData(0, 0, W, H).data;
   const P = [];
@@ -454,7 +456,7 @@ export function buildContact() {
 
   // edge targets
   const sc = S.portrait ? 0.42 : 0.28;
-  const yT = S.H * (S.portrait ? 0.27 : 0.235);
+  const yT = S.H * (S.portrait ? 0.29 : 0.29);
   const aCur = { x: S.W / 2, y: A.top + A.h / 2 };
   const bCur = { x: S.W / 2, y: B.top + B.h / 2 };
   const padPx = Math.max(16, Math.min(36, S.W * 0.022));
