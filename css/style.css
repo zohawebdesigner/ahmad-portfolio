@@ -134,9 +134,9 @@ html:not(.js) .preloader, .reduced .preloader { display: none; }
 /* ---------- 01 HERO ---------- */
 .stage:has(.hero-title) { perspective: 1100px; }
 .hero-title { position: absolute; left: 50%; top: 50%; margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1; text-align: center; transform-style: preserve-3d; white-space: nowrap; }
-.hero-row { display: block; white-space: nowrap; transform-style: preserve-3d; font-family: var(--f-display); font-weight: 400; line-height: 1.04; }
+.hero-row { display: block; white-space: nowrap; transform-style: preserve-3d; font-family: var(--f-display); font-weight: 400; line-height: 1.2; }
 .hero-row--brand { font-size: 27vw; letter-spacing: -.01em; }
-.hero-row--sub { font-size: 15.6vw; margin-top: .02em; }
+.hero-row--sub { font-size: 15.6vw; margin-top: .03em; }
 .hero-title .ch { display: inline-block; will-change: transform; backface-visibility: visible; }
 .hero-row--sub .ch-o { color: var(--orange); }
 .hero-meta { position: absolute; z-index: 2; }
