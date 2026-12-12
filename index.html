@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M. Ahmad — Web Designer &amp; Developer · The Type Machine</title>
+  <meta name="description" content="M. Ahmad is a web designer and developer building award-level digital experiences with React, Next.js, WordPress and AI chatbots.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="M. Ahmad — The Type Machine">
+  <meta property="og:description" content="Web designer &amp; developer. React · Next.js · WordPress · AI chatbots.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M12 50V14h9l11 20 11-20h9v36h-8V29l-9 16h-6l-9-16v21z' fill='%23fff'/%3E%3Crect x='46' y='44' width='6' height='6' fill='%23ff4d00'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+</head>
+<body class="is-loading">
+
+  <a class="skip" href="#contact">Skip to contact</a>
+
+  <!-- ============ SVG DEFS (distortion filters) ============ -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="f-distort" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence id="f-distort-turb" type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap id="f-distort-map" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="f-cta" x="-10%" y="-40%" width="120%" height="180%">
+      <feTurbulence id="f-cta-turb" type="turbulence" baseFrequency="0.02 0.09" numOctaves="1" seed="3" result="n"/>
+      <feDisplacementMap id="f-cta-map" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- ============ GLOBAL LAYER: living grid, cursor, HUD ============ -->
+  <div class="lgrid" aria-hidden="true"></div>
+
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__x"></span><span class="cursor__y"></span><span class="cursor__box"></span>
+    <span class="cursor__label">EXPLORE</span>
+  </div>
+
+  <header class="hud-top">
+    <a href="#hero" class="logo" data-cursor="TOP" aria-label="M. Ahmad — back to top">
+      <span class="logo__mark">M.</span><span class="logo__word">AHMAD</span><sup>©</sup>
+    </a>
+    <nav class="hud-nav" aria-label="Primary">
+      <a href="#work" data-cursor="VIEW"><span>[01]</span> Work</a>
+      <a href="#services" data-cursor="VIEW"><span>[02]</span> Services</a>
+      <a href="#contact" data-cursor="TALK"><span>[03]</span> Contact</a>
+    </nav>
+    <div class="hud-hint"><span class="hud-hint__text">SCROLL TO DECONSTRUCT</span> <span class="hud-hint__arrow">↓</span></div>
+  </header>
+
+  <aside class="hud-side" aria-hidden="true">
+    <div class="hud-side__count"><span class="hud-side__cur">01</span><span>/</span><span class="hud-side__tot">10</span></div>
+    <div class="hud-side__bar"><span class="hud-side__fill"></span></div>
+    <div class="hud-side__name">HERO</div>
+  </aside>
+
+  <div class="hud-bottom" aria-hidden="true">
+    <span class="hud-bottom__coord">X 0000 · Y 0000</span>
+    <span class="hud-bottom__vel">V +0.00</span>
+    <span class="hud-bottom__fps">60 FPS</span>
+  </div>
+
+  <!-- ============ 00 PRELOADER — THE TYPOGRAPHIC COLLISION ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="pre-label"><span class="pre-label__txt">INITIALIZING TYPE SYSTEM</span><span class="pre-label__num">000</span></div>
+    <div class="pre-bar"><span></span></div>
+    <div class="pre-meta pre-meta--l">TYPE/MACHINE · V.2026</div>
+    <div class="pre-meta pre-meta--r">ANTON · SPACE MONO · POPPINS</div>
+    <div class="pre-word"><span>F</span><span>O</span><span>R</span><span>M</span></div>
+    <div class="pre-shards"></div>
+    <div class="pre-slot"></div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ 01 HERO — THE GIANT TYPOGRAPHIC OBJECT ============ -->
+    <section class="scene scene--hero" id="hero" data-len="170" data-name="HERO" data-hint="SCROLL TO DECONSTRUCT" data-grid="12">
+      <div class="stage">
+        <h1 class="hero-title" aria-label="M. Ahmad creates form">
+          <span class="hero-row hero-row--brand">M.AHMAD</span>
+          <span class="hero-row hero-row--sub">CREATES FORM</span>
+        </h1>
+        <div class="hero-strip strip" aria-hidden="true"></div>
+
+        <div class="hero-meta hero-meta--bl mono">
+          <p><span class="o">■</span> WEB DESIGNER &amp; DEVELOPER</p>
+          <p>REACT / NEXT.JS / WORDPRESS / AI CHATBOTS</p>
+          <p>PK · GMT+5 · <span class="js-clock">00:00:00</span></p>
+        </div>
+        <div class="hero-meta hero-meta--tl mono" aria-hidden="true">
+          <p>[01] — THE TYPE MACHINE</p>
+          <p>INDEX / PORTFOLIO 2026</p>
+        </div>
+        <div class="hero-meta hero-meta--br mono" aria-hidden="true">
+          <div class="hero-prog"><span class="hero-prog__num">000</span><span class="hero-prog__bar"><i></i></span><span>100</span></div>
+          <p>DECONSTRUCTION SEQUENCE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 INTRO — THE TYPOGRAPHIC DECONSTRUCTION ============ -->
+    <section class="scene scene--intro" id="about" data-len="300" data-overlap="10" data-name="ABOUT" data-hint="SCROLL TO UNFOLD" data-grid="asym">
+      <div class="stage stage--clear">
+        <h2 class="sr-only">Not just another digital experience.</h2>
+        <p class="sr-only">I'm M. Ahmad, a web designer and developer. I build digital experiences with React, Next.js, WordPress and AI chatbots — systems where typography, motion and code are engineered as one.</p>
+        <div class="intro-bands" aria-hidden="true"></div>
+        <div class="intro-strip strip" aria-hidden="true"></div>
+
+        <!-- source composition (cloned into horizontal bands by JS) -->
+        <template id="tpl-intro">
+          <div class="icomp">
+            <div class="igrid">
+              <span class="iline iline--h" style="--y:22%"></span>
+              <span class="iline iline--h" style="--y:47%"></span>
+              <span class="iline iline--h" style="--y:72%"></span>
+              <span class="iline iline--v" style="--x:28%"></span>
+              <span class="iline iline--v" style="--x:62%"></span>
+              <span class="iline iline--v" style="--x:86%"></span>
+
+              <div class="iw" data-i="0">NOT</div>
+              <div class="iw" data-i="1">JUST</div>
+              <div class="iw" data-i="2">ANOTHER</div>
+              <div class="iw" data-i="3">DIGITAL</div>
+              <div class="iw" data-i="4">EXPERIENCE.</div>
+
+              <div class="icopy">
+                <p class="mono icopy__label">[02] — ABOUT / M. AHMAD</p>
+                <p class="icopy__line"><span>I'm M. Ahmad — a web designer</span></p>
+                <p class="icopy__line"><span>&amp; developer. I build digital</span></p>
+                <p class="icopy__line"><span>experiences with React, Next.js,</span></p>
+                <p class="icopy__line"><span>WordPress and AI chatbots —</span></p>
+                <p class="icopy__line"><span>where type, motion and code</span></p>
+                <p class="icopy__line"><span>are engineered as one system.</span></p>
+              </div>
+
+              <div class="anno mono" data-a="0"><i></i>A—01 · X 0.08 Y 0.12</div>
+              <div class="anno mono" data-a="1"><i></i>FIXED PLANE / Z 000</div>
+              <div class="anno mono" data-a="2"><i></i>BASELINE 47% · TRACK −0.02EM</div>
+              <div class="anno mono" data-a="3"><i></i>MOVING PLANE / Z −240</div>
+              <div class="anno mono" data-a="4"><i></i>ANTON 400 · 13VW</div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ 03 THE TYPE LABORATORY ============ -->
+    <section class="scene scene--lab" id="lab" data-len="560" data-overlap="50" data-name="TYPE LAB" data-hint="SCROLL TO TRANSFORM" data-grid="16">
+      <div class="stage">
+        <div class="lab-main">
+          <div class="lab-hud lab-hud--tl mono">
+            <p>[03] — THE TYPE LABORATORY</p>
+            <p class="lab-hud__sub">ONE WORD · FIVE TRANSFORMATIONS</p>
+          </div>
+          <ol class="lab-list mono" aria-label="Transformations">
+            <li data-k="0"><span>01</span> STRETCH</li>
+            <li data-k="1"><span>02</span> COMPRESS</li>
+            <li data-k="2"><span>03</span> COLLIDE</li>
+            <li data-k="3"><span>04</span> FRAGMENT</li>
+            <li data-k="4"><span>05</span> EXTRUDE</li>
+          </ol>
+          <div class="lab-read mono" aria-hidden="true">
+            <p>MODE <b class="lab-read__mode">IDLE</b></p>
+            <p>SCALE.X <b class="lab-read__sx">1.000</b></p>
+            <p>SCALE.Y <b class="lab-read__sy">1.000</b></p>
+            <p>DEPTH <b class="lab-read__z">000</b></p>
+          </div>
+          <div class="lab-ticks" aria-hidden="true"><i></i></div>
+
+          <div class="lab-word-wrap">
+            <div class="lab-3d">
+              <div class="lab-echoes" aria-hidden="true"></div>
+              <div class="lab-layers" aria-hidden="true"></div>
+              <h2 class="lab-word" aria-label="Typography">TYPOGRAPHY</h2>
+            </div>
+          </div>
+          <canvas class="lab-canvas" aria-hidden="true"></canvas>
+
+          <div class="lab-final">
+            <p class="lab-final__line">EVERY FORM</p>
+            <p class="lab-final__line">HAS A PURPOSE.</p>
+          </div>
+        </div>
+        <div class="lab-halves" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 SERVICES — THE MOVING TYPOGRAPHIC GRID ============ -->
+    <section class="scene scene--services" id="services" data-len="440" data-overlap="40" data-name="SERVICES" data-hint="SCROLL TO EXPAND" data-grid="4">
+      <div class="stage">
+        <h2 class="sr-only">Services</h2>
+        <div class="svc-grid" data-active="-1">
+          <article class="svc" data-i="0" data-cursor="EXPAND">
+            <div class="svc__in">
+              <span class="svc__num">01</span>
+              <h3 class="svc__title">STRATEGY</h3>
+              <p class="svc__desc">Discovery, positioning and information architecture. I map goals, users and content into a clear system before a single pixel moves.</p>
+              <ul class="svc__tags mono"><li>UX AUDIT</li><li>SITEMAPS</li><li>WIREFRAMES</li><li>SEO</li></ul>
+              <span class="svc__label mono">01 — STRATEGY</span>
+              <svg class="svc__vis" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="6" class="fill"/><path d="M50 0v100M0 50h100"/></svg>
+            </div>
+          </article>
+          <article class="svc" data-i="1" data-cursor="EXPAND">
+            <div class="svc__in">
+              <span class="svc__num">02</span>
+              <h3 class="svc__title">DESIGN</h3>
+              <p class="svc__desc">Brutal, editorial and expressive interfaces. Type systems, layout grids, motion languages and design systems built in Figma.</p>
+              <ul class="svc__tags mono"><li>UI / UX</li><li>DESIGN SYSTEMS</li><li>MOTION</li><li>FIGMA</li></ul>
+              <span class="svc__label mono">02 — DESIGN</span>
+              <svg class="svc__vis" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84"/><path d="M8 36h84M8 64h84M36 8v84M64 8v84"/><rect x="36" y="36" width="28" height="28" class="fill"/></svg>
+            </div>
+          </article>
+          <article class="svc" data-i="2" data-cursor="EXPAND">
+            <div class="svc__in">
+              <span class="svc__num">03</span>
+              <h3 class="svc__title">DEVELOPMENT</h3>
+              <p class="svc__desc">Fast, accessible builds in React and Next.js, custom WordPress themes and Gutenberg blocks, headless commerce and API integrations.</p>
+              <ul class="svc__tags mono"><li>REACT</li><li>NEXT.JS</li><li>WORDPRESS</li><li>WOOCOMMERCE</li></ul>
+              <span class="svc__label mono">03 — DEVELOPMENT</span>
+              <svg class="svc__vis" viewBox="0 0 100 100" aria-hidden="true"><path d="M34 22 8 50l26 28M66 22l26 28-26 28M58 14 42 86"/><rect x="46" y="46" width="8" height="8" class="fill"/></svg>
+            </div>
+          </article>
+          <article class="svc" data-i="3" data-cursor="EXPAND">
+            <div class="svc__in">
+              <span class="svc__num">04</span>
+              <h3 class="svc__title">EXPERIENCE</h3>
+              <p class="svc__desc">GSAP motion, WebGL moments and AI chatbots that talk like your brand. Interfaces people remember — and come back to.</p>
+              <ul class="svc__tags mono"><li>GSAP</li><li>THREE.JS</li><li>AI CHATBOTS</li><li>CRO</li></ul>
+              <span class="svc__label mono">04 — EXPERIENCE</span>
+              <svg class="svc__vis" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50c10-30 20-30 30 0s20 30 30 0 20-30 30 0 10 15 10 15"/><circle cx="30" cy="50" r="5" class="fill"/></svg>
+            </div>
+          </article>
+        </div>
+        <div class="svc-hud mono" aria-hidden="true"><span>[04] — SERVICES</span><span class="svc-hud__state">GRID / 2×2 · IDLE</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 NUMBERS + STACK ============ -->
+    <section class="readout" id="numbers" data-name="READOUT" data-hint="SYSTEM READOUT" data-grid="12">
+      <div class="readout__head">
+        <p class="mono">[05] — SYSTEM READOUT</p>
+        <h2 class="readout__title mag-type">NUMBERS DON'T LIE.</h2>
+      </div>
+      <!-- NOTE: placeholder figures — edit data-to values to your real numbers -->
+      <div class="stats">
+        <div class="stat"><span class="stat__num"><span class="js-count" data-to="6">0</span><i>+</i></span><span class="stat__label mono">YEARS DESIGNING &amp; BUILDING</span></div>
+        <div class="stat"><span class="stat__num"><span class="js-count" data-to="120">0</span><i>+</i></span><span class="stat__label mono">PROJECTS SHIPPED</span></div>
+        <div class="stat"><span class="stat__num"><span class="js-count" data-to="45">0</span><i>+</i></span><span class="stat__label mono">HAPPY CLIENTS WORLDWIDE</span></div>
+        <div class="stat"><span class="stat__num"><span class="js-count" data-to="98">0</span><i>%</i></span><span class="stat__label mono">CLIENT RETENTION RATE</span></div>
+      </div>
+
+      <div class="stack">
+        <p class="mono stack__label">CORE STACK / WHAT I BUILD WITH</p>
+        <ul class="stack__list">
+          <li class="stack__row" data-cursor="REACT"><span class="mono">S—01</span><svg class="stack__ico" viewBox="0 0 24 24" data-icon="react"></svg><b>REACT</b><em>Component systems, SPAs, dashboards</em></li>
+          <li class="stack__row" data-cursor="NEXT"><span class="mono">S—02</span><svg class="stack__ico" viewBox="0 0 24 24" data-icon="nextdotjs"></svg><b>NEXT.JS</b><em>SSR, headless commerce, edge-fast sites</em></li>
+          <li class="stack__row" data-cursor="WP"><span class="mono">S—03</span><svg class="stack__ico" viewBox="0 0 24 24" data-icon="wordpress"></svg><b>WORDPRESS</b><em>Custom themes, Gutenberg blocks, WooCommerce</em></li>
+          <li class="stack__row" data-cursor="AI"><span class="mono">S—04</span><svg class="stack__ico" viewBox="0 0 24 24" data-icon="ai"></svg><b>AI CHATBOTS</b><em>GPT assistants trained on your content</em></li>
+        </ul>
+        <div class="tools mono" aria-label="Also using">
+          <div class="tools__track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 PROJECTS — THE TYPOGRAPHIC PORTAL ============ -->
+    <section class="scene scene--work" id="work" data-len="820" data-name="WORK" data-hint="SCROLL TO ENTER" data-grid="center">
+      <div class="stage">
+        <h2 class="sr-only">Selected work</h2>
+        <div class="pj-corner mono" aria-hidden="true">PROJECT / <span class="pj-corner__n">001</span><span class="pj-corner__t"> — 004</span></div>
+        <!-- NOTE: placeholder case studies — replace with your own projects & images -->
+        <article class="pj" data-i="0" data-img="assets/img/p1.jpg" data-title="NOVA" data-reveal="inset" data-paper="#ffffff">
+          <h3 class="sr-only">Nova — fintech dashboard</h3>
+          <span class="pj-num" aria-hidden="true">001</span>
+          <div class="pj-info">
+            <p class="mono pj-info__k">001 · FINTECH · 2026</p>
+            <p class="pj-info__name">Nova Finance</p>
+            <p class="pj-info__d">Real-time wealth dashboard. Live charts, 40+ React components and a typed design system.</p>
+            <p class="mono pj-info__s">REACT · TYPESCRIPT · D3</p>
+            <a class="pj-info__link mono" href="#contact" data-cursor="VIEW">VIEW CASE ↗</a>
+          </div>
+        </article>
+        <article class="pj" data-i="1" data-img="assets/img/p2.jpg" data-title="OAKLINE" data-reveal="circle" data-paper="#ffffff">
+          <h3 class="sr-only">Oakline — headless commerce</h3>
+          <span class="pj-num" aria-hidden="true">002</span>
+          <div class="pj-info">
+            <p class="mono pj-info__k">002 · E-COMMERCE · 2025</p>
+            <p class="pj-info__name">Oakline Objects</p>
+            <p class="pj-info__d">Headless storefront on Next.js App Router with edge caching and a Shopify backend.</p>
+            <p class="mono pj-info__s">NEXT.JS · SHOPIFY · VERCEL</p>
+            <a class="pj-info__link mono" href="#contact" data-cursor="VIEW">VIEW CASE ↗</a>
+          </div>
+        </article>
+        <article class="pj" data-i="2" data-img="assets/img/p3.jpg" data-title="MERIDIAN" data-reveal="blinds" data-paper="#ffffff">
+          <h3 class="sr-only">Meridian — editorial WordPress</h3>
+          <span class="pj-num" aria-hidden="true">003</span>
+          <div class="pj-info">
+            <p class="mono pj-info__k">003 · EDITORIAL · 2025</p>
+            <p class="pj-info__name">Meridian Journal</p>
+            <p class="pj-info__d">A magazine rebuilt on a block theme with 40 bespoke Gutenberg blocks and a 2× faster front end.</p>
+            <p class="mono pj-info__s">WORDPRESS · GUTENBERG · PHP</p>
+            <a class="pj-info__link mono" href="#contact" data-cursor="VIEW">VIEW CASE ↗</a>
+          </div>
+        </article>
+        <article class="pj" data-i="3" data-img="assets/img/p4.jpg" data-title="ECHO AI" data-reveal="zoom" data-paper="#0a0a0a">
+          <h3 class="sr-only">Echo AI — support chatbot</h3>
+          <span class="pj-num" aria-hidden="true">004</span>
+          <div class="pj-info">
+            <p class="mono pj-info__k">004 · AI CHATBOT · 2026</p>
+            <p class="pj-info__name">Echo AI Assistant</p>
+            <p class="pj-info__d">GPT-powered support assistant trained on 4,000 help articles, with human hand-off built in.</p>
+            <p class="mono pj-info__s">OPENAI API · NODE · REACT</p>
+            <a class="pj-info__link mono" href="#contact" data-cursor="VIEW">VIEW CASE ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 07 TRUSTED BY ============ -->
+    <section class="trusted" id="trusted" data-name="TRUSTED BY" data-hint="TRUSTED BY" data-grid="12">
+      <div class="trusted__head">
+        <p class="mono">[07] — TRUSTED BY</p>
+        <p class="mono trusted__r">BRANDS · STUDIOS · STARTUPS</p>
+      </div>
+      <!-- NOTE: placeholder client logos — replace the SVGs in js/main.js (LOGOS) with real client marks -->
+      <div class="marquee" data-dir="1"><div class="marquee__track"></div></div>
+      <div class="marquee" data-dir="-1"><div class="marquee__track"></div></div>
+    </section>
+
+    <!-- ============ 08 PHILOSOPHY — THE INFINITE TYPE CORRIDOR ============ -->
+    <section class="scene scene--corridor" id="philosophy" data-len="360" data-name="PHILOSOPHY" data-hint="SCROLL TO TRAVEL" data-grid="center">
+      <div class="stage">
+        <canvas class="corridor-canvas" aria-hidden="true"></canvas>
+        <div class="corridor-fallback" aria-hidden="true">
+          <span>IMAGINATION</span><span>IMAGINATION</span><span>IMAGINATION</span><span>IMAGINATION</span><span>IMAGINATION</span>
+        </div>
+        <div class="corridor-hud mono" aria-hidden="true">
+          <span>[08] — PHILOSOPHY</span>
+          <span class="corridor-hud__z">DEPTH Z −0000</span>
+        </div>
+        <h2 class="corridor-statement">THINK BEYOND<br>THE FRAME.</h2>
+      </div>
+    </section>
+
+    <!-- ============ 09 CONTACT — THE FINAL RECONSTRUCTION ============ -->
+    <section class="scene scene--contact" id="contact" data-len="240" data-name="CONTACT" data-hint="SCROLL TO RECONSTRUCT" data-grid="12">
+      <div class="stage">
+        <h2 class="ct-head" aria-label="Let's make something happen.">
+          <span class="ct-row ct-row--a">LET'S MAKE</span>
+          <span class="ct-row ct-row--b">SOMETHING</span>
+        </h2>
+        <p class="ct-happen" aria-hidden="true">HAPPEN.</p>
+        <span class="ct-line" aria-hidden="true"></span>
+
+        <div class="ct-info ct-info--tl">
+          <p class="mono">EMAIL</p>
+          <a href="mailto:m.ahmadsaleem841@gmail.com" data-cursor="MAIL">m.ahmadsaleem841@gmail.com</a>
+        </div>
+        <div class="ct-info ct-info--tr">
+          <p class="mono">PHONE / WHATSAPP</p>
+          <a href="https://wa.me/923216340932" target="_blank" rel="noopener" data-cursor="CHAT">+92 321 634 0932</a>
+        </div>
+        <div class="ct-info ct-info--bl">
+          <p class="mono">STATUS</p>
+          <p><span class="dot"></span> Available for new projects</p>
+        </div>
+        <div class="ct-info ct-info--br">
+          <p class="mono">LOCAL TIME · PK</p>
+          <p class="js-clock">00:00:00</p>
+        </div>
+
+        <a class="ct-cta" href="mailto:m.ahmadsaleem841@gmail.com?subject=New%20project%20enquiry" data-cursor="SEND">
+          <span class="ct-cta__txt">START A PROJECT</span><span class="ct-cta__arr">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="foot" data-name="END" data-hint="END OF SEQUENCE" data-grid="12">
+      <div class="foot__top">
+        <a href="mailto:m.ahmadsaleem841@gmail.com" class="foot__mail" data-cursor="MAIL">m.ahmadsaleem841@gmail.com</a>
+        <ul class="foot__social mono">
+          <!-- replace # with your profile URLs -->
+          <li><a href="#" data-cursor="OPEN">LINKEDIN ↗</a></li>
+          <li><a href="#" data-cursor="OPEN">GITHUB ↗</a></li>
+          <li><a href="#" data-cursor="OPEN">DRIBBBLE ↗</a></li>
+          <li><a href="#" data-cursor="OPEN">INSTAGRAM ↗</a></li>
+          <li><a href="https://wa.me/923216340932" target="_blank" rel="noopener" data-cursor="CHAT">WHATSAPP ↗</a></li>
+        </ul>
+      </div>
+      <div class="foot__logo mag-type" aria-label="M. Ahmad">M.AHMAD</div>
+      <div class="foot__bot mono">
+        <span>© <span class="js-year">2026</span> M. AHMAD — ALL RIGHTS RESERVED</span>
+        <span>DESIGNED &amp; BUILT BY HAND · GSAP · LENIS · THREE.JS</span>
+        <button class="foot__top-btn" type="button" data-cursor="UP">BACK TO TOP ↑</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/Flip.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
