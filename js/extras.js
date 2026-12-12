@@ -6,16 +6,10 @@ import { ICONS } from './icons.js';
 // AI chatbot mark (custom) — bubble with a spark cut-out
 ICONS.ai = 'M4 2.5h16A2.5 2.5 0 0 1 22.5 5v11a2.5 2.5 0 0 1-2.5 2.5h-8.2L6 22.5v-4H4A2.5 2.5 0 0 1 1.5 16V5A2.5 2.5 0 0 1 4 2.5zM12 5.6l1.35 3.55L16.9 10.5l-3.55 1.35L12 15.4l-1.35-3.55L7.1 10.5l3.55-1.35z';
 
-/* Placeholder client marks — swap these for real client logos (SVG, currentColor). */
+/* Client logos (dark monochrome PNGs in assets/logos) */
 const LOGOS = [
-  '<svg viewBox="0 0 200 60"><circle cx="24" cy="30" r="15" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="35" cy="19" r="5" fill="currentColor"/><text x="50" y="40" font-family="Anton" font-size="30" fill="currentColor" letter-spacing="2">ORBITAL</text></svg>',
-  '<svg viewBox="0 0 200 60"><path d="M10 46 28 12l18 34z" fill="currentColor"/><text x="54" y="41" font-family="Poppins" font-weight="600" font-size="28" fill="currentColor" letter-spacing="-1">kestrel</text></svg>',
-  '<svg viewBox="0 0 200 60"><rect x="8" y="14" width="32" height="32" fill="currentColor"/><rect x="18" y="24" width="12" height="12" fill="#fff"/><text x="50" y="39" font-family="Space Mono" font-weight="700" font-size="20" fill="currentColor">MONOFORM</text></svg>',
-  '<svg viewBox="0 0 200 60"><text x="8" y="44" font-family="Anton" font-size="38" fill="currentColor">HAUS</text><text x="96" y="44" font-family="Anton" font-size="38" fill="none" stroke="currentColor" stroke-width="1.5">12</text><rect x="146" y="38" width="7" height="7" fill="currentColor"/></svg>',
-  '<svg viewBox="0 0 200 60"><path d="M8 30h22M19 19v22" stroke="currentColor" stroke-width="5"/><text x="40" y="40" font-family="Poppins" font-weight="300" font-size="27" fill="currentColor" letter-spacing="5">LUMEN</text></svg>',
-  '<svg viewBox="0 0 200 60"><path d="M8 44 22 16l10 18 8-12 14 22z" fill="currentColor"/><text x="62" y="40" font-family="Poppins" font-weight="500" font-size="24" fill="currentColor">Northpeak</text></svg>',
-  '<svg viewBox="0 0 200 60"><text x="8" y="40" font-family="Space Mono" font-size="24" fill="currentColor">{syntax}</text><rect x="150" y="18" width="4" height="26" fill="currentColor"/></svg>',
-  '<svg viewBox="0 0 200 60"><circle cx="22" cy="30" r="14" fill="currentColor"/><circle cx="36" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="3"/><text x="58" y="40" font-family="Anton" font-size="28" fill="currentColor" letter-spacing="1">ARCADE/LABS</text></svg>',
+  ['reelchess', 'ReelChess'], ['brianmeshkin', 'Brian Meshkin'], ['xbody', 'XBody by Anabela'], ['g-shield', 'G'],
+  ['fnsms', 'Father & Sons Manpower Supply'], ['z-mark', 'Z'], ['2g', '2G'], ['pixantra', 'Pixantra'],
 ];
 
 const TOOLS = [
@@ -58,9 +52,10 @@ export function buildReadout() {
 export function buildTrusted() {
   $$('.marquee').forEach((m, k) => {
     const track = $('.marquee__track', m);
-    const set = (k ? [...LOGOS].reverse() : LOGOS).map((l) => `<div class="logo-cell">${l}</div>`).join('');
+    const list = k ? [...LOGOS.slice(4), ...LOGOS.slice(0, 4)] : LOGOS;
+    const set = list.map(([f, n], i) => `<div class="logo-cell"><img src="assets/logos/${f}.png" alt="${n}" loading="lazy" decoding="async"></div>`).join('');
     track.innerHTML = set + set;
-    track.querySelectorAll('svg').forEach((s) => s.setAttribute('aria-hidden', 'true'));
+    track.querySelectorAll('.logo-cell:nth-child(n+' + (list.length + 1) + ') img').forEach((im) => im.setAttribute('alt', ''));
     ticker(track, 0.6, +m.dataset.dir);
   });
   $$('.marquee').forEach((m) => m.setAttribute('aria-label', 'Client logos'));

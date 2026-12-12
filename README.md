@@ -35,9 +35,9 @@ Accessibility: if `prefers-reduced-motion` is set, every scene freezes on a read
 
 ## Edit your content
 
-- **Numbers:** in `index.html`, change the `data-to` values on the `.js-count` elements. The current values are placeholders.
+- **Numbers:** in `index.html`, change the `data-to` values on the `.js-count` elements.
 - **Projects:** three real sites (Pixantra, Father & Sons Manpower, Brian Meshkin). Each `<article class="pj">` in `index.html` has `data-title`, `data-img` and its info text. Screenshots live in `assets/img/`.
-- **Client logos:** edit the `LOGOS` array in `js/extras.js`. These are placeholder marks, so replace them with real client SVGs.
+- **Client logos:** dark PNGs in `assets/logos/`, listed in the `LOGOS` array in `js/extras.js`.
 - **Social links:** in the footer of `index.html`.
 - **Corridor:** the source is `src/corridor.js`. Rebuild it with `npm install && npm run build`, which writes `js/corridor.js`.
 
