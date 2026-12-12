@@ -1,0 +1,14 @@
+{
+  "name": "ahmad-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "M. Ahmad — The Type Machine. Portfolio built with GSAP, ScrollTrigger, SplitText, Flip, Lenis and Three.js.",
+  "scripts": {
+    "build": "esbuild src/corridor.js --bundle --format=esm --minify --target=es2020 --outfile=js/corridor.js",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}
