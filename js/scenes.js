@@ -435,6 +435,11 @@ export function buildContact() {
   fitWidth(rowA, S.W * 0.9);
   fitWidth(rowB, S.W * 0.9);
   fitWidth(happen, S.W * (S.portrait ? 0.9 : 0.7));
+  // short / wide windows: width alone would make the words taller than the screen, so cap by height too
+  const capPx = (el, max) => { const f = parseFloat(el.style.fontSize); if (f > max) { el.style.fontSize = max + 'px'; el.style.letterSpacing = ''; } };
+  capPx(rowA, S.H * 0.27);
+  capPx(rowB, S.H * 0.27);
+  capPx(happen, S.H * (S.portrait ? 0.3 : 0.37));
   const sa = splitChars(rowA);
   const sb = splitChars(rowB);
   const sh = SplitText.create(happen, { type: 'chars', charsClass: 'ch', tag: 'span', aria: 'hidden', mask: 'chars' });
@@ -462,7 +467,7 @@ export function buildContact() {
 
   // edge targets
   const sc = S.portrait ? 0.42 : 0.28;
-  const yT = S.H * (S.portrait ? 0.29 : 0.29);
+  const yT = S.H * (S.portrait ? 0.29 : 0.285);
   const aCur = { x: S.W / 2, y: A.top + A.h / 2 };
   const bCur = { x: S.W / 2, y: B.top + B.h / 2 };
   const padPx = Math.max(16, Math.min(36, S.W * 0.022));
@@ -471,7 +476,7 @@ export function buildContact() {
 
   gsap.set(infos, { opacity: 0, y: 24 });
   gsap.set(cta, { opacity: 0, scale: 0.8, xPercent: -50 });
-  gsap.set(sh.chars, { yPercent: 110 });
+  gsap.set(sh.chars, { yPercent: 140, autoAlpha: 0 });
 
   const tl = sceneTL(sec);
   tl.to(sa.chars, { x: (i) => A.cx[i] * 0.32, duration: 56, ease: 'power2.inOut' }, 8);
@@ -480,7 +485,7 @@ export function buildContact() {
   tl.to(sb.chars, { x: 0, duration: 40, ease: 'power3.inOut' }, 70);
   tl.to(rowA, { x: aT.x - aCur.x, y: aT.y - aCur.y, scale: sc, duration: 52, ease: 'power3.inOut' }, 66);
   tl.to(rowB, { x: bT.x - bCur.x, y: bT.y - bCur.y, scale: sc, duration: 52, ease: 'power3.inOut' }, 70);
-  tl.to(sh.chars, { yPercent: 0, duration: 30, ease: 'power4.out', stagger: 4 }, 104);
+  tl.to(sh.chars, { yPercent: 0, autoAlpha: 1, duration: 30, ease: 'power4.out', stagger: 4 }, 104);
   tl.to(line, { scaleX: 1, duration: 30, ease: 'power3.inOut' }, 148);
   tl.to(infos, { opacity: 1, y: 0, duration: 22, ease: 'power3.out', stagger: 5 }, 168);
   tl.to(cta, { opacity: 1, scale: 1, duration: 24, ease: 'back.out(1.6)' }, 178);
