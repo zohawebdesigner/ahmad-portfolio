@@ -46,6 +46,8 @@ export function buildHero() {
   // 0–15% : scale 0.6 → 1.2
   tl.to(title, { scale: startScale * 2, duration: 26, ease: 'power1.inOut' }, 0);
   tl.to('.hero-meta--tl, .hero-meta--bl', { y: -12, opacity: 0.35, duration: 20 }, 4);
+  // banners lift away and fade as the headline starts to break
+  tl.to('.hero-banners', { y: -S.H * 0.12, opacity: 0, duration: 24, ease: 'power1.in' }, 6);
   // 15–30% : letters separate
   tl.to(chars, { x: (i) => cx[i] * 0.42, y: (i) => R[i].y * S.H * 0.05, duration: 26, ease: 'power2.inOut' }, 26);
   // 30–45% : rotate around their own axes

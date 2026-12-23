@@ -434,3 +434,8 @@ html:not(.js) .ct-cta { transform: translateX(-50%); }
   .svc-hud > span:first-child { display: none; }
   .svc-hud { right: var(--pad); white-space: nowrap; }
 }
+
+/* ---------- hero banners (Three.js hanging cloth, right side) ---------- */
+.hero-banners { --bh: clamp(220px, 35vh, 380px); position: absolute; top: 0; right: calc(var(--pad) * 3 + 1vw); width: calc(var(--bh) * 1.17); height: var(--bh); z-index: 3; pointer-events: none; }
+@media (max-aspect-ratio: 4/5) { .hero-banners { --bh: clamp(200px, 30vh, 300px); right: 2vw; } }
+.reduced .hero-banners { opacity: 1; }

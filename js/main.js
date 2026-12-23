@@ -210,7 +210,22 @@ function finish(instant) {
   ScrollTrigger.refresh();
   // corridor is heavy: load it once the machine is running
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  loadBanners();
   idle(() => loadCorridor());
+}
+
+/* hero banners — Three.js, loaded as soon as the hero is revealed */
+async function loadBanners() {
+  const canvas = $('.hero-banners');
+  const test = document.createElement('canvas');
+  if (!canvas || !(test.getContext('webgl2') || test.getContext('webgl'))) { canvas && canvas.remove(); return; }
+  try {
+    const mod = await import('./banners.js');
+    built.banners = mod.initBanners({ canvas, reduced: S.reduced });
+  } catch (err) {
+    console.warn('[type machine] banners skipped', err);
+    canvas.remove();
+  }
 }
 
 /* =========================================================
