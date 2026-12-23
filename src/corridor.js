@@ -58,7 +58,7 @@ function charTexture(ch, orange) {
 
 export function initCorridor({ canvas, mobile, getVelocity, mouse }) {
   const renderer = new WebGLRenderer({ canvas, antialias: !mobile, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(mobile ? 1.25 : 1.75, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(mobile ? 1.25 : 1.5, window.devicePixelRatio || 1));
   renderer.setClearColor(WHITE, 1);
 
   const scene = new Scene();
@@ -172,8 +172,12 @@ export function initCorridor({ canvas, mobile, getVelocity, mouse }) {
     camera.rotation.set(my * 0.04, -mx * 0.05, roll);
     // the corridor opens into a massive white space
     const open = Math.max(0, (progress - 0.72) / 0.18);
-    scene.fog.far = 62 - Math.min(1, open) * 58;
-    scene.fog.near = Math.max(0.1, 6 - open * 6);
+    const inn = Math.min(1, progress / 0.16);
+    const sIn = inn * inn * (3 - 2 * inn); // the corridor materialises out of white
+    const farIn = 8 + 54 * sIn;
+    const nearIn = 1 + 5 * sIn;
+    scene.fog.far = farIn - Math.min(1, open) * (farIn - 4);
+    scene.fog.near = Math.max(0.1, nearIn - open * nearIn);
     frameMat.opacity = 1 - Math.min(1, open);
     for (let i = 0; i < chars.length; i++) chars[i].rotation.y += chars[i].userData.spin * dt;
     renderer.render(scene, camera);

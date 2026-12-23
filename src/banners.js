@@ -54,7 +54,7 @@ function drawBanner(d, maxAniso) {
 export function initBanners({ canvas, reduced }) {
   const gsap = window.gsap;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const camera = new PerspectiveCamera(42, 1, 0.1, 100);

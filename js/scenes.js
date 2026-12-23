@@ -1,6 +1,7 @@
 /* Scroll choreography for HERO · INTRO · LAB · SERVICES · CONTACT
    All positions are in vh of scroll (see sceneTL). */
 /* global gsap, ScrollTrigger, SplitText, Flip */
+import { sfx } from './sound.js';
 import { $, $$, S, seeded, range, fitWidth, splitChars, sceneTL, clamp } from './util.js';
 
 /* =========================================================
@@ -20,7 +21,7 @@ export function buildHero() {
   fitWidth(sub, target);
   const bs = splitChars(brand);
   const ss = splitChars(sub);
-  ss.chars.forEach((c) => c.textContent === 'O' && c.classList.add('ch-o'));
+  ss.chars.forEach((c) => c.textContent === 'P' && c.classList.add('ch-o'));
   const chars = [...bs.chars, ...ss.chars];
 
   // measure (layout values — unaffected by transforms)
@@ -231,10 +232,12 @@ export function buildLab() {
   const C = chars.map(() => ({ r: range(rnd, -55, 55), y: range(rnd, -0.12, 0.12), s: range(rnd, 0.8, 1.35) }));
   const spread = (S.W * 0.985 - wW * 1.18) / (n - 1);
 
+  let lastK = -2;
   const tl = sceneTL(sec, {
     onUpdate: (st) => {
       const t = tl.time();
       const k = t < 45 ? -1 : t < 115 ? 0 : t < 185 ? 1 : t < 255 ? 2 : t < 345 ? 3 : t < 432 ? 4 : 5;
+      if (k !== lastK) { if (lastK !== -2) sfx.play('tick', 120); lastK = k; }
       list.forEach((li, i) => li.classList.toggle('is-on', k === 5 ? true : i === k));
       read.mode.textContent = ['IDLE', 'STRETCH', 'COMPRESS', 'COLLIDE', 'FRAGMENT', 'EXTRUDE', 'RESOLVED'][k + 1];
       read.sx.textContent = (+gsap.getProperty(box, 'scaleX') * +gsap.getProperty(chars[0], 'scaleX')).toFixed(3);
@@ -273,7 +276,7 @@ export function buildLab() {
   tl.to(box, { rotationX: 0, rotationY: 0, rotationZ: 0, duration: 26, ease: 'power3.inOut' }, 398);
   tl.to(layers, { z: 0, duration: 26, ease: 'power3.inOut' }, 400);
   tl.to(layers, { opacity: 0, duration: 4 }, 424);
-  // RESOLVE → EVERY FORM HAS A PURPOSE.
+  // RESOLVE → EVERY DETAIL HAS A PURPOSE.
   tl.to(chars, { yPercent: -120, opacity: 0, duration: 18, ease: 'power3.in', stagger: 1 }, 446);
   tl.to($$('.lf', final), { yPercent: 0, duration: 26, ease: 'power3.out', stagger: 6 }, 466);
   tl.to($$('.lab-hud--tl, .lab-list, .lab-read, .lab-ticks', main), { opacity: 0, duration: 10 }, 494);
@@ -288,7 +291,7 @@ export function buildLab() {
 }
 
 function makeFragments(canvas, stage, word, size) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
   const W = S.W;
   const H = S.H;
   canvas.width = W * dpr;
@@ -362,6 +365,7 @@ export function buildServices() {
   function setActive(i, instant) {
     if (i === active) return;
     active = i;
+    if (!instant) sfx.play('tick', 120);
     const state = Flip.getState(blocks);
     grid.dataset.active = i;
     blocks.forEach((b, k) => b.classList.toggle('is-active', k === i));

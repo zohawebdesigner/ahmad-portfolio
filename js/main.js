@@ -6,6 +6,7 @@
 import { $, $$, S, measure, layoutScenes, seeded, range, sceneTL } from './util.js';
 import { buildHero, buildIntro, buildLab, buildServices, buildContact } from './scenes.js';
 import { buildWork } from './work.js';
+import { initSound, sfx } from './sound.js';
 import { buildReadout, buildTrusted, buildFooter, initMagneticType } from './extras.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
@@ -47,6 +48,7 @@ async function boot() {
   buildFooter();
   initMagneticType();
 
+  initSound({ reduced: S.reduced });
   initGrid();
   initCursor();
   initHUD();
@@ -87,7 +89,7 @@ function initLenis() {
 
 /* =========================================================
    00 PRELOADER — THE TYPOGRAPHIC COLLISION
-   chars from 4 edges → FORM → compress → explode → fragments
+   chars from 4 edges → WEB → compress → explode → fragments
    rebuild M.AHMAD → stretch beyond viewport → Flip into hero
    ========================================================= */
 function runPreloader() {
@@ -109,7 +111,7 @@ function runPreloader() {
   gsap.set(ss.chars, { yPercent: 110, opacity: 0 });
   gsap.set('.hero-meta', { opacity: 0 });
   gsap.set(title, { xPercent: -50, yPercent: -50, scale: startScale });
-  if (S.portrait) word.style.fontSize = '44vw';
+  if (S.portrait) word.style.fontSize = '50vw';
 
   const lab = SplitText.create(labelTxt, { type: 'chars', tag: 'span' });
   const rnd = seeded(7);
@@ -135,6 +137,7 @@ function runPreloader() {
   });
 
   const counter = { v: 0 };
+  const hit = (n, at) => tl.call(() => sfx.play(n, 0), null, at);
   const tl = gsap.timeline({ delay: 0.2, onComplete: () => handoff() });
   tl.from(lab.chars, { opacity: 0, duration: 0.01, stagger: 0.03 }, 0);
   tl.to(counter, { v: 100, duration: 4.9, ease: 'power1.inOut', onUpdate: () => (num.textContent = String(Math.round(counter.v)).padStart(3, '0')) }, 0);
@@ -156,10 +159,12 @@ function runPreloader() {
   tl.to(word, { x: 12, duration: 0.05, yoyo: true, repeat: 5, ease: 'none' }, 1.92);
   tl.to(word, { x: 0, duration: 0.05 }, 2.22);
 
+  hit('thud', 1.92);
   // 6 · compressed horizontally until the letters almost overlap
   tl.to(chars, { x: (i) => -centers[i] * 0.66, duration: 0.6, ease: 'expo.inOut' }, 2.35);
   tl.to(word, { scaleX: 0.5, scaleY: 1.1, duration: 0.6, ease: 'expo.inOut' }, 2.35);
 
+  hit('whoosh', 3.0);
   // 7 · explode outward
   tl.to(chars, {
     x: () => range(rnd, -W * 0.6, W * 0.6), y: () => range(rnd, -H * 0.6, H * 0.6),
@@ -183,12 +188,15 @@ function runPreloader() {
     { x: () => range(rnd, -W * 0.5, W * 0.5), y: () => range(rnd, -H * 0.5, H * 0.5), rotation: () => range(rnd, -180, 180), scale: 0.15, opacity: 0 },
     { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.85, ease: 'expo.inOut', stagger: { each: 0.035, from: 'random' } }, 3.65);
 
+  hit('thud', 4.8);
   // 9 · the reconstructed typography stretches beyond the viewport
   tl.to(slot, { scaleX: 2.7, scaleY: 1.35, duration: 0.7, ease: 'expo.inOut' }, 4.75);
   tl.to('.pre-label, .pre-bar, .pre-meta', { opacity: 0, duration: 0.3 }, 4.8);
 
   // 10 · the hero emerges from behind the same typography (true FLIP)
   function handoff() {
+    document.body.classList.add('is-handoff');
+    pre.style.background = 'transparent';
     const state = Flip.getState(brand);
     title.insertBefore(brand, sub);
     gsap.set(slot, { clearProps: 'transform' });
@@ -249,6 +257,10 @@ function buildCorridorScene() {
     onToggle: (self) => corridor && (self.isActive ? corridor.start() : corridor.stop()),
   });
   tl.to(st.chars, { yPercent: 0, opacity: 1, duration: 34, ease: 'power3.out', stagger: { each: 1.4, from: 'center' } }, 300);
+  // opening: we dive into the outlined word; the corridor materialises out of the white behind it
+  const intro = $('.corridor-intro', sec);
+  tl.to(intro, { scale: 7, duration: 62, ease: 'power3.in' }, 0);
+  tl.to(intro, { opacity: 0, duration: 22, ease: 'power1.in' }, 40);
   return { tl, rest: 360 };
 }
 
@@ -339,13 +351,18 @@ function initCursor() {
   const qx = gsap.quickTo(c, 'x', { duration: 0.18, ease: 'power3' });
   const qy = gsap.quickTo(c, 'y', { duration: 0.18, ease: 'power3' });
   let shown = false;
+  let lastCoord = 0;
   window.addEventListener('pointermove', (e) => {
     S.mouse.x = e.clientX;
     S.mouse.y = e.clientY;
     qx(e.clientX);
     qy(e.clientY);
     if (!shown) { shown = true; gsap.to(c, { opacity: 1, duration: 0.3 }); }
-    coord.textContent = `X ${String(Math.round(e.clientX)).padStart(4, '0')} · Y ${String(Math.round(e.clientY)).padStart(4, '0')}`;
+    const now = performance.now();
+    if (now - lastCoord > 120) {
+      lastCoord = now;
+      coord.textContent = `X ${String(Math.round(e.clientX)).padStart(4, '0')} · Y ${String(Math.round(e.clientY)).padStart(4, '0')}`;
+    }
   });
   document.addEventListener('pointerleave', () => gsap.to(c, { opacity: 0, duration: 0.3 }));
   document.addEventListener('pointerenter', () => gsap.to(c, { opacity: 1, duration: 0.3 }));
@@ -393,8 +410,10 @@ function initHUD() {
   let active = -1;
   const setActive = (i) => {
     if (i === active) return;
+    const prev = active;
     active = i;
     const s = sections[i];
+    if (active !== -1 && prev !== -1) sfx.play('whoosh', 500);
     cur.textContent = String(i + 1).padStart(2, '0');
     name.textContent = s.dataset.name;
     if (initGrid.set) initGrid.set(s.dataset.grid);
@@ -418,12 +437,18 @@ function initHUD() {
 
   // velocity → CSS var (velocity-responsive typography), fps
   let frames = 0;
+  let lastVel = '';
   let last = performance.now();
   let sm = 0;
   gsap.ticker.add(() => {
     sm += (S.velocity - sm) * 0.12;
     if (Math.abs(sm) < 0.001) sm = 0;
-    document.documentElement.style.setProperty('--vel', Math.max(-10, Math.min(10, sm * 0.35)).toFixed(3));
+    // only touch the DOM when the value actually changed (a root-level custom property restyles the whole page)
+    const vv = Math.max(-10, Math.min(10, sm * 0.35)).toFixed(2);
+    if (vv !== lastVel) {
+      lastVel = vv;
+      document.documentElement.style.setProperty('--vel', vv);
+    }
     frames++;
     const now = performance.now();
     if (now - last > 500) {

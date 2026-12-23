@@ -3,6 +3,7 @@
    letterforms are windows → black "ink" letters on top. Reveal shapes are
    added to the mask, so the photography literally grows out of the type. */
 /* global gsap */
+import { sfx } from './sound.js';
 import { $, $$, S, seeded, range, sceneTL } from './util.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -26,16 +27,19 @@ export function buildWork() {
   const sec = $('#work');
   const stage = $('.stage', sec);
   const corner = $('.pj-corner__n', sec);
-  const W = S.W;
-  const H = S.H;
+  // the artwork is contained: a rounded frame with a very small margin all round
+  const M = Math.round(Math.max(8, Math.min(16, S.W * 0.009)));
+  const R = Math.round(Math.max(16, Math.min(30, S.W * 0.017)));
+  const W = S.W - M * 2;
+  const H = S.H - M * 2;
   const STEP = 195;
-  const projects = $$('.pj', sec).map((art, k) => buildProject(art, k, W, H));
+  const projects = $$('.pj', sec).map((art, k) => buildProject(art, k, W, H, M, R));
 
   const master = sceneTL(sec, {
     onUpdate: () => {
       const i = Math.min(2, Math.max(0, Math.floor((master.time() - 10) / STEP)));
       const s = String(i + 1).padStart(3, '0');
-      if (corner.textContent !== s) corner.textContent = s;
+      if (corner.textContent !== s) { corner.textContent = s; sfx.play('tick', 200); }
     },
   });
   if (!S.reduced) projects.forEach((p, k) => master.add(p.tl, k * STEP));
@@ -43,7 +47,7 @@ export function buildWork() {
   return { tl: master, projects };
 }
 
-function buildProject(art, k, W, H) {
+function buildProject(art, k, W, H, M, R) {
   const title = art.dataset.title;
   const reveal = art.dataset.reveal;
   const paper = art.dataset.paper;
@@ -53,6 +57,7 @@ function buildProject(art, k, W, H) {
   const id = 'pjm' + k;
 
   const svg = mk('svg', { class: 'pj-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  svg.style.cssText = `left:${M}px;top:${M}px;width:${W}px;height:${H}px;border-radius:${R}px;overflow:hidden`;
   art.insertBefore(svg, art.firstChild);
 
   // ---- measure title ----
@@ -100,8 +105,8 @@ function buildProject(art, k, W, H) {
   });
 
   // number above the title, info box
-  num.style.left = x0 + 'px';
-  num.style.top = Math.max(H * 0.1, bbox.y - num.offsetHeight - H * 0.02) + 'px';
+  num.style.left = x0 + M + 'px';
+  num.style.top = M + Math.max(H * 0.1, bbox.y - num.offsetHeight - H * 0.02) + 'px';
 
   // per-project treatment
   if (k === 0) img.style.filter = 'grayscale(1)';
@@ -118,7 +123,7 @@ function buildProject(art, k, W, H) {
   const center = `${W / 2} ${bbox.y + bbox.h / 2}`;
 
   const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: S.reduced });
-  const END = k === 2 ? 220 : 200;
+  const END = k === 2 ? 208 : 200;
   if (k === 0) gsap.set(art, { visibility: 'visible' });
   else tl.set(art, { visibility: 'visible' }, 0);
 
