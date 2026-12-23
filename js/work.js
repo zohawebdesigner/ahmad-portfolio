@@ -47,7 +47,13 @@ export function buildWork() {
   return { tl: master, projects };
 }
 
-function buildProject(art, k, W, H, M, R) {
+// natural aspect ratios of the screenshots, so the whole image is shown (never cropped)
+const IMG_AR = { pixantra: 1600 / 809, fnsms: 1600 / 795, meshkin: 1600 / 787 };
+
+function buildProject(art, k, W, HFULL, M, R) {
+  const key = (art.dataset.img.match(/(\w+)\.webp/) || [])[1];
+  const H = Math.min(HFULL, Math.round(W / (IMG_AR[key] || 2)));
+  const OY = M + Math.round((HFULL - H) / 2); // frame is centred vertically
   const title = art.dataset.title;
   const reveal = art.dataset.reveal;
   const paper = art.dataset.paper;
@@ -57,7 +63,7 @@ function buildProject(art, k, W, H, M, R) {
   const id = 'pjm' + k;
 
   const svg = mk('svg', { class: 'pj-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  svg.style.cssText = `left:${M}px;top:${M}px;width:${W}px;height:${H}px;border-radius:${R}px;overflow:hidden`;
+  svg.style.cssText = `left:${M}px;top:${OY}px;width:${W}px;height:${H}px;border-radius:${R}px;overflow:hidden`;
   art.insertBefore(svg, art.firstChild);
 
   // ---- measure title ----
@@ -88,7 +94,7 @@ function buildProject(art, k, W, H, M, R) {
   const holesG = mk('g', { fill: '#000' }, mask);
   const revealG = mk('g', { fill: '#000' }, mask);
 
-  const img = mk('image', { href: art.dataset.img, x: -W * 0.04, y: -H * 0.1, width: W * 1.08, height: H * 1.2, preserveAspectRatio: 'xMidYMid slice' }, svg);
+  const img = mk('image', { href: art.dataset.img, x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'xMidYMid meet' }, svg);
   let tint = null;
   const paperRect = mk('rect', { x: 0, y: 0, width: W, height: H, fill: paper, mask: `url(#${id})` }, svg);
   const inkG = mk('g', { fill: inkColor }, svg);
@@ -106,7 +112,7 @@ function buildProject(art, k, W, H, M, R) {
 
   // number above the title, info box
   num.style.left = x0 + M + 'px';
-  num.style.top = M + Math.max(H * 0.1, bbox.y - num.offsetHeight - H * 0.02) + 'px';
+  num.style.top = OY + Math.max(H * 0.1, bbox.y - num.offsetHeight - H * 0.02) + 'px';
 
   // per-project treatment
   if (k === 0) img.style.filter = 'grayscale(1)';
@@ -130,7 +136,6 @@ function buildProject(art, k, W, H, M, R) {
   // a · number enters from outside, title scales up dramatically
   tl.fromTo(num, { x: W * 0.9, opacity: 1 }, { x: 0, duration: 30, ease: 'power3.out' }, 0);
   tl.fromTo([holesG, inkG], { scale: 0.32, svgOrigin: center }, { scale: 1, svgOrigin: center, duration: 36, ease: 'power3.out' }, 0);
-  tl.fromTo(img, { y: -H * 0.1 + H * 0.06 }, { y: -H * 0.1 - H * 0.06, duration: END }, 0);
   // b · the letters become masks
   tl.to(inks, { opacity: 0, duration: 16, stagger: 2 }, 34);
   // c · photography expands beyond the typography (distinct mechanism per project)
